@@ -9,6 +9,7 @@ import sys
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
+from typing import Optional
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio import (  # noqa: E402
@@ -34,7 +35,7 @@ class WorkflowIn(BaseModel):
     prompt: str
     preset: str = "text2img"
     seed: int = 42
-    overrides: dict | None = None
+    overrides: Optional[dict] = None
 
 
 class PreviewIn(BaseModel):

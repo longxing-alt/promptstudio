@@ -73,7 +73,9 @@ LEXICON: Dict[str, List[str]] = {
     "style": [
         "写实", "照片", "摄影", "photorealistic", "realistic", "photo",
         "油画", "水彩", "国画", "水墨", "illustration", "插画", "动漫", "anime",
+        "卡通", "cartoon", "oil painting",
         "赛博朋克", "cyberpunk", "蒸汽波", "vaporwave", "极简", "minimalist",
+        "繁复", "华丽", "baroque", "洛可可", "rococo",
         "像素", "pixel", "3d", "渲染", "render", "octane", "unreal",
         "素描", "sketch", "线稿", "line art", "浮世绘", "ukiyo-e",
         "印象派", "impressionist", "波普", "pop art", "吉卜力", "ghibli",
@@ -87,7 +89,8 @@ LEXICON: Dict[str, List[str]] = {
         "bokeh", "散景", "浅景深",
     ],
     "lighting": [
-        "逆光", "backlight", "顺光", "侧光", "side light", "顶光",
+        "逆光", "backlight", "顺光", "front light", "侧光", "side light", "顶光",
+        "白天", "daylight", "正午",
         "柔光", "soft light", "硬光", "hard light", "自然光", "natural light",
         "黄金时刻", "golden hour", "蓝调时刻", "blue hour", "黄昏", "dusk",
         "清晨", "dawn", "夜晚", "night", "霓虹", "neon", "舞台光", "stage light",
@@ -219,9 +222,13 @@ _VAGUE_WORDS = ["好看的", "漂亮的", "很酷", "nice", "beautiful", "good",
 _STYLE_CONFLICT_PAIRS = [
     (["写实", "照片", "photorealistic", "realistic"],
      ["动漫", "anime", "插画", "illustration", "卡通", "cartoon", "像素", "pixel"]),
-    (["极简", "minimalist"], ["繁复", "intricate", "baroque", "华丽"]),
+    # 注意：不要把 "intricate" 放进这对。它在 LEXICON["quality"] 里，语义是
+    # 「细节精致」而非「繁复」——「极简而精致」是完全自洽的搭配，判为冲突是误报。
+    (["极简", "minimalist"], ["繁复", "baroque", "华丽", "洛可可", "rococo"]),
     (["素描", "sketch", "线稿"], ["油画", "oil painting", "3d", "render"]),
 ]
+# 守卫：任一冲突对的两侧词若不在 style 词表里，该对就永远不会触发
+# （词会落进 subject，而冲突检测只看 sp.style）。见 benchmark.py 的自检项。
 _LIGHT_CONFLICT_PAIRS = [
     (["逆光", "backlight"], ["顺光", "front light"]),
     (["柔光", "soft light"], ["硬光", "hard light"]),

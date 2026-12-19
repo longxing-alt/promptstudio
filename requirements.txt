@@ -1,6 +1,6 @@
-# DataForge 依赖清单
-# 核心引擎（dataforge.py / eval.py）零依赖，仅需 Python 3.8+
-# 以下为 Web UI 所需
+# PromptStudio 依赖清单
+# 核心引擎（studio.py / eval.py / benchmark.py）零依赖，仅需 Python 3.8+
+# 以下为 Web UI（webui.py）所需
 fastapi>=0.104.0
 uvicorn>=0.24.0
 pydantic>=2.0.0
